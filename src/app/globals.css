@@ -1,0 +1,540 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   SARA OS – Legacy Edition
+   Premium Dark Futuristic Theme v2.0
+   ============================================ */
+
+:root {
+  /* Core Colors */
+  --sara-cyan: #00f0ff;
+  --sara-cyan-dim: #00a8b3;
+  --sara-cyan-glow: rgba(0, 240, 255, 0.4);
+  --sara-purple: #a855f7;
+  --sara-purple-dim: #7c3aed;
+  --sara-purple-glow: rgba(168, 85, 247, 0.4);
+  --sara-gold: #fbbf24;
+  --sara-gold-glow: rgba(251, 191, 36, 0.4);
+  --sara-pink: #ec4899;
+  --sara-pink-glow: rgba(236, 72, 153, 0.4);
+  --sara-green: #34d399;
+  --sara-green-glow: rgba(52, 211, 153, 0.4);
+  --sara-red: #f87171;
+  --sara-red-glow: rgba(248, 113, 113, 0.4);
+
+  /* Backgrounds */
+  --sara-bg-deep: #000000;
+  --sara-bg-dark: #030712;
+  --sara-bg-card: rgba(15, 23, 42, 0.6);
+  --sara-bg-glass: rgba(15, 23, 42, 0.3);
+  --sara-bg-glass-heavy: rgba(15, 23, 42, 0.6);
+
+  /* Borders */
+  --sara-border: rgba(0, 240, 255, 0.12);
+  --sara-border-glow: rgba(0, 240, 255, 0.25);
+  --sara-border-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Text */
+  --sara-text-primary: #f0f9ff;
+  --sara-text-secondary: #94a3b8;
+  --sara-text-muted: #475569;
+}
+
+@theme inline {
+  --color-background: var(--sara-bg-dark);
+  --color-foreground: var(--sara-text-primary);
+  --color-primary: var(--sara-cyan);
+  --color-primary-foreground: #000000;
+  --color-secondary: var(--sara-purple);
+  --color-muted: var(--sara-text-muted);
+  --color-muted-foreground: var(--sara-text-secondary);
+  --color-accent: var(--sara-gold);
+  --color-border: var(--sara-border);
+  --color-ring: var(--sara-cyan);
+  --color-card: var(--sara-bg-card);
+  --color-card-foreground: var(--sara-text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ============================================
+   Global Styles
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow: hidden;
+}
+
+body {
+  background: var(--sara-bg-deep);
+  color: var(--sara-text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow: hidden;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Safe area support for notched phones */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sara-cyan-dim), var(--sara-purple-dim));
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--sara-cyan-glow);
+  color: var(--sara-text-primary);
+}
+
+/* ============================================
+   Glassmorphism Cards - Enhanced
+   ============================================ */
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.2));
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--sara-border);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(0, 240, 255, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--sara-border-glow);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(0, 240, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.glass-card-glow {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.28));
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid var(--sara-border-glow);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(0, 240, 255, 0.1),
+    0 0 80px rgba(0, 240, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Section Title Component
+   ============================================ */
+
+.section-tag {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+
+.section-subtitle {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.18);
+  margin-top: 14px;
+}
+
+/* ============================================
+   Glow Effects - Enhanced
+   ============================================ */
+
+.glow-text-cyan {
+  text-shadow: 0 0 10px var(--sara-cyan-glow), 0 0 40px rgba(0, 240, 255, 0.2);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px var(--sara-purple-glow), 0 0 40px rgba(168, 85, 247, 0.2);
+}
+
+.glow-text-gold {
+  text-shadow: 0 0 10px var(--sara-gold-glow), 0 0 40px rgba(251, 191, 36, 0.2);
+}
+
+.glow-text-pink {
+  text-shadow: 0 0 10px var(--sara-pink-glow), 0 0 40px rgba(236, 72, 153, 0.2);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px var(--sara-cyan-glow), inset 0 0 15px rgba(0, 240, 255, 0.05);
+}
+
+/* ============================================
+   Decorative Divider
+   ============================================ */
+
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sara-cyan), var(--sara-purple), transparent);
+  opacity: 0.4;
+  margin: 24px auto;
+  max-width: 200px;
+}
+
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sara-gold), transparent);
+  opacity: 0.4;
+  margin: 24px auto;
+  max-width: 200px;
+}
+
+/* ============================================
+   Scan Line Effect
+   ============================================ */
+
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, var(--sara-cyan) 50%, transparent 90%);
+  animation: scanDown 3s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes scanDown {
+  0% { top: -2px; opacity: 0; }
+  5% { opacity: 0.6; }
+  95% { opacity: 0.6; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ============================================
+   Typing Cursor
+   ============================================ */
+
+.typing-cursor::after {
+  content: '|';
+  animation: blink 0.8s step-end infinite;
+  color: var(--sara-cyan);
+  font-weight: 100;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ============================================
+   Pulse Ring
+   ============================================ */
+
+.pulse-ring {
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 var(--sara-cyan-glow); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 240, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+}
+
+/* ============================================
+   Float Animations
+   ============================================ */
+
+.float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.float-medium {
+  animation: floatMedium 4s ease-in-out infinite;
+}
+
+.float-fast {
+  animation: floatFast 2s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ============================================
+   Hexagonal Grid Pattern
+   ============================================ */
+
+.hex-grid {
+  background-image:
+    linear-gradient(30deg, var(--sara-border) 12%, transparent 12.5%, transparent 87%, var(--sara-border) 87.5%, var(--sara-border)),
+    linear-gradient(150deg, var(--sara-border) 12%, transparent 12.5%, transparent 87%, var(--sara-border) 87.5%, var(--sara-border)),
+    linear-gradient(30deg, var(--sara-border) 12%, transparent 12.5%, transparent 87%, var(--sara-border) 87.5%, var(--sara-border)),
+    linear-gradient(150deg, var(--sara-border) 12%, transparent 12.5%, transparent 87%, var(--sara-border) 87.5%, var(--sara-border)),
+    linear-gradient(60deg, rgba(0, 240, 255, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(0, 240, 255, 0.03) 75%, rgba(0, 240, 255, 0.03)),
+    linear-gradient(60deg, rgba(0, 240, 255, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(0, 240, 255, 0.03) 75%, rgba(0, 240, 255, 0.03));
+  background-size: 40px 70px;
+  background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
+}
+
+/* ============================================
+   Holographic Gradient
+   ============================================ */
+
+.holographic {
+  background: linear-gradient(
+    135deg,
+    var(--sara-cyan) 0%,
+    var(--sara-purple) 25%,
+    var(--sara-pink) 50%,
+    var(--sara-gold) 75%,
+    var(--sara-cyan) 100%
+  );
+  background-size: 200% 200%;
+  animation: holoShift 8s ease-in-out infinite;
+}
+
+@keyframes holoShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   Data Stream Lines
+   ============================================ */
+
+.data-stream {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 240, 255, 0.02) 2px,
+    rgba(0, 240, 255, 0.02) 4px
+  );
+}
+
+/* ============================================
+   Certificate Styles
+   ============================================ */
+
+.certificate-border {
+  border: 2px solid var(--sara-gold);
+  box-shadow:
+    0 0 30px var(--sara-gold-glow),
+    0 0 60px rgba(251, 191, 36, 0.1),
+    inset 0 0 30px rgba(251, 191, 36, 0.05);
+}
+
+/* ============================================
+   Ambient Background Effects
+   ============================================ */
+
+.bg-ambient-cyan {
+  background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.06) 0%, transparent 60%);
+}
+
+.bg-ambient-purple {
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.06) 0%, transparent 60%);
+}
+
+.bg-ambient-gold {
+  background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.06) 0%, transparent 60%);
+}
+
+.bg-ambient-pink {
+  background: radial-gradient(ellipse at center, rgba(236, 72, 153, 0.06) 0%, transparent 60%);
+}
+
+/* ============================================
+   Data Label Style
+   ============================================ */
+
+.data-label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(0, 240, 255, 0.45);
+  margin-bottom: 4px;
+}
+
+.data-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--sara-text-primary);
+}
+
+/* ============================================
+   Responsive Utilities
+   ============================================ */
+
+@media (max-width: 768px) {
+  .glass-card {
+    border-radius: 14px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .glass-card-glow {
+    border-radius: 16px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .section-tag {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    margin-bottom: 10px;
+  }
+  
+  .section-subtitle {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    margin-top: 10px;
+  }
+  
+  .data-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+  
+  .data-value {
+    font-size: 1.1rem;
+  }
+  
+  /* Reduce glow effects on mobile for performance */
+  .glow-text-cyan,
+  .glow-text-purple,
+  .glow-text-gold,
+  .glow-text-pink {
+    text-shadow: none;
+  }
+  
+  /* Reduce hex-grid intensity on mobile */
+  .hex-grid {
+    opacity: 0.5;
+  }
+  
+  /* Smaller shadows on mobile */
+  .glass-card {
+    box-shadow:
+      0 2px 15px rgba(0, 0, 0, 0.3),
+      0 0 12px rgba(0, 240, 255, 0.02),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  
+  .glass-card:hover {
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.35),
+      0 0 18px rgba(0, 240, 255, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  
+  .divider-glow,
+  .divider-gold {
+    margin: 16px auto;
+    max-width: 150px;
+  }
+}
+
+/* Extra small screens (phones under 380px) */
+@media (max-width: 380px) {
+  .section-title {
+    font-size: 1.3rem;
+  }
+  
+  .section-container {
+    padding: 16px 12px;
+  }
+}
+
+/* ============================================
+   Page Transition
+   ============================================ */
+
+.section-container {
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  /* Add bottom safe area padding for phones with home bar */
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 480px) {
+  .section-container {
+    padding: 24px 16px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding: 48px 32px;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding: 56px 40px;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
